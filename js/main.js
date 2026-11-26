@@ -10,7 +10,7 @@ const ORIGINAL_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 const CONTACT = {
   whatsapp: "https://wa.me/923054823010",
   whatsappCA: "https://wa.me/13434895860",
-  email: "mailto:marcopolotraveler0@gmail.com",
+  email: "mailto:themarcopolotravels@gmail.com",
   instagram: "https://www.instagram.com/the_ali_nouman"
 };
 
