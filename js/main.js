@@ -228,14 +228,29 @@ function goTo(page){
   document.querySelectorAll('nav a[data-page]').forEach(a => a.classList.toggle('active', a.dataset.page === page));
   window.scrollTo(0,0);
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  navList.classList.remove('open');
+  setMobileNav(false);
 }
 
 /* ---------- header + mobile nav ---------- */
 const header = document.getElementById('siteHeader');
 const navToggle = document.getElementById('navToggle');
 const navList = document.getElementById('navList');
-navToggle.addEventListener('click', () => navList.classList.toggle('open'));
+
+function setMobileNav(open){
+  navList.classList.toggle('open', open);
+  navToggle.classList.toggle('active', open);
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  header.classList.toggle('nav-open', open);
+  document.body.classList.toggle('nav-open', open);
+}
+
+navToggle.addEventListener('click', () => setMobileNav(!navList.classList.contains('open')));
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && navList.classList.contains('open')) setMobileNav(false);
+});
+window.addEventListener('resize', () => {
+  if(window.innerWidth > 860 && navList.classList.contains('open')) setMobileNav(false);
+});
 
 /* ---------- scroll reveal ---------- */
 const revealObserver = new IntersectionObserver((entries) => {
